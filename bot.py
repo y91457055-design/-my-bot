@@ -4,10 +4,10 @@ from telegram import Update
 from telegram.ext import ApplicationBuilder, CommandHandler, MessageHandler, filters, ContextTypes
 
 # 1. ከ BotFather ያገኙትን የTelegram Token እዚህ ያስገቡ
-TELEGRAM_TOKEN = "9267498824:AAHOHWOLmf-hv3NCaDaYdqkAe144nali-ws
+TELEGRAM_TOKEN = "9267498824:AAHOHWOLmf-hv3NCaDaYdqkAe144nali-ws"
 
 # 2. ከ Google AI Studio ያገኙትን የGemini API Key እዚህ ያስገቡ
-GEMINI_API_KEY = "AQ.Ab8RN6KV17JpS-4sfA34JpeSbJDiZEJ5ijBRPTdts6pt_jL2PA
+GEMINI_API_KEY = "AQ.Ab8RN6KV17JpS-4sfA34JpeSbJDiZEJ5ijBRPTdts6pt_jL2PA"
 
 # Gemini AIን ማስጀመር
 client = genai.Client(api_key=GEMINI_API_KEY)
