@@ -3,7 +3,7 @@ import threading
 from flask import Flask
 from google import genai
 from telegram import Update
-from telegram.ext import ApplicationBuilder, CommandHandler, MessageHandler, filters, ContextTypes
+from telegram.ext import ApplicationBuilder, CommandHandler, MessageHandler, ContextTypes, filters
 
 TELEGRAM_TOKEN = os.environ.get("TELEGRAM_TOKEN")
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY")
@@ -24,12 +24,15 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
     await update.message.reply_text("ሰላም! እኔ የAI ቦት ነኝ። የፈለጉትን ጥያቄ ይጠይቁኝ!")
 
 async def ai_reply(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    user_text = update.message.text
-    response = client.models.generate_content(
-        model="gemini-2.5-flash",
-        contents=user_text,
-    )
-    await update.message.reply_text(response.text)
+    try:
+        user_text = update.message.text
+        response = client.models.generate_content(
+            model="gemini-3.5-flash-lite",
+            contents=user_text,
+        )
+        await update.message.reply_text(response.text)
+    except Exception as e:
+        await update.message.reply_text("ይቅርታ፣ ለጊዜው ችግር አጋጥሟል። እባክዎ ትንሽ ቆይተው ይሞክሩ።")
 
 if __name__ == '__main__':
     threading.Thread(target=run_web, daemon=True).start()
