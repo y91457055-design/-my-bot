@@ -4,7 +4,7 @@ from telegram.ext import Application, CommandHandler, MessageHandler, CallbackQu
 # ==========================================
 # የእርስዎ መረጃዎች (BOT_TOKEN እና VIDEO_FILE_ID ብቻ ይሙሉ)
 #
-BOT_TOKEN = "9267498824:AAHOHWOLmf-hv3NCaDaYdqkAe144nali-ws
+BOT_TOKEN = "9267498824:AAHOHWOLmf-hv3NCaDaYdqkAe144nali-ws"
 ADMIN_ID = 8103754666
 TELEBIRR_NUMBER = "0902411357"
 TELEBIRR_NAME = "መልካም ታድስ"
